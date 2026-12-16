@@ -6,6 +6,7 @@ import ToolBar from '@/components/ToolBar';
 import ColorPanel from '@/components/ColorPanel';
 import { floodFill } from '@/lib/pixelation';
 import { detectLongBeads, LongBead } from '@/lib/longBeads';
+import TutorialModal from '@/components/TutorialModal';
 import Link from 'next/link';
 
 interface CellData { row: number; col: number; hex: string | null; color_no: string | null; }
@@ -28,6 +29,7 @@ export default function EditorPage() {
   const [hoveredCell, setHoveredCell] = useState<{ row: number; col: number } | null>(null);
   const [saving, setSaving] = useState(false);
   const [showLongBeads, setShowLongBeads] = useState(false);
+  const [showTutorial, setShowTutorial] = useState(false);
   const historyRef = useRef<HistoryEntry[]>([]);
   const historyIndexRef = useRef(-1);
 
@@ -165,6 +167,12 @@ export default function EditorPage() {
               {String.fromCharCode(65 + hoveredCell.col)}{hoveredCell.row + 1} · {selectedColor?.color_no || '-'}
             </span>
           )}
+          <button
+            onClick={() => setShowTutorial(true)}
+            className="px-3 py-1.5 border border-[var(--border)] text-[var(--muted-foreground)] rounded text-sm hover:bg-[#faf7f3]"
+          >
+            不会拼？看教程
+          </button>
           <Link href={`/focus/${projectId}`}>
             <button className="px-3 py-1.5 bg-purple-600 text-white rounded text-sm hover:bg-purple-700">制作模式</button>
           </Link>
@@ -196,6 +204,7 @@ export default function EditorPage() {
       {saving && (
         <div className="fixed bottom-4 left-1/2 -translate-x-1/2 bg-gray-800 text-white px-4 py-2 rounded text-sm">保存中...</div>
       )}
+      <TutorialModal open={showTutorial} onClose={() => setShowTutorial(false)} />
     </div>
   );
 }
