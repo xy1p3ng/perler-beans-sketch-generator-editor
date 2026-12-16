@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import ProjectCard from '@/components/ProjectCard';
+import GuidedCreator from '@/components/GuidedCreator';
 
 interface Project {
   id: number;
@@ -96,7 +97,7 @@ export default function Home() {
                 拼豆工坊
               </h1>
               <p className="text-[var(--muted-foreground)] text-sm mt-0.5">
-                将图片变成美丽的拼豆图纸
+                先看示例学会怎么拼，再搜一幅画开始创作
               </p>
             </div>
           </div>
@@ -104,7 +105,10 @@ export default function Home() {
       </div>
 
       {/* Main content */}
-      <div className="max-w-4xl mx-auto p-6">
+      <div className="max-w-4xl mx-auto p-6 space-y-8">
+        {/* Guided example + search flow */}
+        <GuidedCreator />
+
         {/* Action bar */}
         <div className="flex items-center justify-between mb-6">
           <div>
